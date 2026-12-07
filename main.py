@@ -34,6 +34,12 @@ def main() -> int:
         f.write(line)
     # The grader collects /output as another user: leave it world-readable.
     os.chmod("/output/entry.txt", 0o644)
+    # Round-trip check: the file must hold exactly the line, nothing more.
+    with open("/output/entry.txt", "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    if written != line:
+        print("error: entry.txt does not match the line", file=sys.stderr)
+        return 1
     return 0
 
 
